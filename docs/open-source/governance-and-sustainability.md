@@ -1,6 +1,6 @@
 # GarantIA: gobernanza y sostenibilidad
 
-**Práctica 9 – Equipo D**
+**Práctica 9 – Equipo D** · Juan Jose Soler y Tomas Soler
 
 ## 1. Modelo de gobernanza
 

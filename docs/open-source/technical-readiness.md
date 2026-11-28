@@ -1,6 +1,6 @@
 # Preparación técnica y seguridad — GarantIA
 
-**Equipo B** · Práctica 9 · Revisión de `main` y de todo el historial (68 commits) de `amadorsierra/garantIA-platform`.
+**Equipo B** · Amador Sierra y Adrian Barranquero · Práctica 9 · Revisión de `main` y de todo el historial (68 commits) de `amadorsierra/garantIA-platform`.
 
 > **Supuesto:** se publica todo el repositorio salvo lo que aquí se propone sacar. El repo **ya es público**, así que lo que hay en el historial ya está expuesto.
 
