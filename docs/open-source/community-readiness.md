@@ -33,7 +33,7 @@ Lo publicable es un foro con registro, roles, consulta de casos y un detector de
 
 - **Reutilizar el detector es el objetivo principal de la apertura** (Equipo A). Una licencia permisiva deja que otros proyectos, incluidos los cerrados, integren `privacidad/` sin obligarles a liberar su código. Con GPL o AGPL, muchos de esos usuarios potenciales no podrían usarlo.
 - **Concesión expresa de patentes.** MIT no la incluye y Apache 2.0 sí. Un detector con validación de dígitos de control (DNI, NIE, IBAN, tarjetas) es justo el tipo de componente donde importa.
-- **Encaja con las dependencias.** Spring Boot, Flyway y Testcontainers son Apache 2.0. React, Vite, Vitest y React Router son MIT. El driver de PostgreSQL es BSD-2. Todas son compatibles con Apache 2.0, como sale en la revisión de dependencias del Equipo B.
+- **Encaja con las dependencias.** Spring Boot y Flyway son Apache 2.0. Testcontainers, React, Vite, Vitest y React Router son MIT. El driver de PostgreSQL es BSD-2. Todas son compatibles con Apache 2.0, como sale en la revisión de dependencias del Equipo B.
 - **La documentación y los datos de evaluación no son código.** CC BY 4.0 es la licencia estándar para ellos: permite reutilizarlos citando la fuente, y así se reconoce a quien aporte casos al CSV.
 
 **Descartadas:**
@@ -63,9 +63,11 @@ El objetivo, fijado por el Equipo A, es que una persona externa arranque la apli
    Cada fila enlaza a su issue, para que quien quiera colaborar en la parte de IA vea dónde hacerlo. Los borradores de reclamación llevarán el aviso de que **no son asesoramiento jurídico**.
 3. **Arranque rápido** con los comandos reales:
    ```bash
+   # Terminal 1, desde la raíz del repositorio
    cd backend && docker compose up -d
    ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
-   cd ../frontend && npm install && npm run dev
+   # Terminal 2, desde la raíz del repositorio
+   cd frontend && npm ci && npm run dev
    ```
    Cuentas de demostración `admin@`, `marta@`, `pablo@` y `moderador@garantia.local` con la contraseña `Demo1234`. Se advierte de que son datos solo de desarrollo: se cargan desde `V1000__datos_demo.sql` únicamente con el perfil `dev`.
 4. **Requisitos:** Java 21, Node LTS (la misma que usa el CI) y Docker. Docker hace falta también para las pruebas, porque usan Testcontainers.
