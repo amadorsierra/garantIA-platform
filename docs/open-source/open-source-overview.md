@@ -16,12 +16,6 @@ Este documento recoge lo que acordamos entre los ocho antes de repartirnos el tr
 
 ## Actividad 1. Análisis inicial del proyecto
 
-### Qué es GarantIA
-
-GarantIA es un foro donde una persona que ha tenido un problema con la garantía de un producto, comprado en una tienda online o física, abre un caso y pide ayuda. Quienes le ayudan son otros usuarios que han pasado por algo parecido. La IA no sustituye a esa comunidad: la idea es que actúe como gestora de las conversaciones, buscando casos similares, clasificando, resumiendo o ayudando a redactar una reclamación.
-
-Hoy, al cerrar el Sprint 1, tenemos la base del foro: registro, roles, consulta de casos y un detector de datos personales. Las funciones de IA todavía no existen.
-
 ### ¿Por qué queremos abrir el proyecto?
 
 - **Porque ya es público, pero no es Open Source.** El repositorio se puede ver en GitHub, pero no tiene licencia, así que nadie puede reutilizar el código legalmente. Además, contiene material que no debería estar ahí. Abrirlo bien es, sobre todo, ordenar algo que ya está a la vista.
