@@ -120,12 +120,14 @@
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
 			<!-- Las pruebas de aceptación (@Tag("aceptacion")) no se ejecutan en el build normal:
-			     se lanzan aparte con el perfil "aceptacion" (./mvnw verify -Paceptacion) -->
+			     se lanzan aparte con el perfil "aceptacion" (./mvnw verify -Paceptacion).
+			     Las que llaman de verdad a DeepSeek (@Tag("ia-real")) tampoco: cuestan dinero y
+			     necesitan clave. Se lanzan a mano con el perfil "ia-real" (P11). -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<configuration>
-					<excludedGroups>aceptacion</excludedGroups>
+					<excludedGroups>aceptacion,ia-real</excludedGroups>
 				</configuration>
 			</plugin>
 			<plugin>
@@ -178,6 +180,23 @@
 						<artifactId>maven-surefire-plugin</artifactId>
 						<configuration>
 							<groups>aceptacion</groups>
+							<excludedGroups>ninguno</excludedGroups>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<!-- P11 · Compara los prompts v1 y v2 llamando de verdad a DeepSeek.
+		     Necesita DEEPSEEK_API_KEY: ./mvnw test -Pia-real -->
+		<profile>
+			<id>ia-real</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<configuration>
+							<groups>ia-real</groups>
 							<excludedGroups>ninguno</excludedGroups>
 						</configuration>
 					</plugin>

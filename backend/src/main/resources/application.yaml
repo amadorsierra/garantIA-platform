@@ -18,3 +18,14 @@ garantia:
   admin:
     email: ${GARANTIA_ADMIN_EMAIL:}
     password: ${GARANTIA_ADMIN_PASSWORD:}
+  # Servicio de IA para los casos similares (P11). Ver PropiedadesIa.
+  ia:
+    # La clave solo se lee de la variable de entorno: nunca se escribe aquí ni en el código.
+    # Vacía = la búsqueda de casos similares funciona sin IA (por palabras en común).
+    api-key: ${DEEPSEEK_API_KEY:}
+    url: https://api.deepseek.com/chat/completions
+    modelo: deepseek-flash
+    timeout-segundos: 20
+    max-tokens: 600
+    # v1 = prompt inicial, v2 = prompt mejorado (para comparar los dos)
+    version-prompt: ${GARANTIA_IA_PROMPT:v2}

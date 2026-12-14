@@ -37,6 +37,8 @@ public class SecurityConfig {
 				.authorizeHttpRequests(peticiones -> peticiones
 						.requestMatchers(HttpMethod.POST, "/api/auth/registro").permitAll()
 						.requestMatchers("/error").permitAll()
+						// P11 · Casos similares con IA: quien va a contar su problema (y genera coste en la IA)
+						.requestMatchers(HttpMethod.POST, "/api/casos/similares").hasAuthority(Permiso.CASOS_PUBLICAR.name())
 						.requestMatchers("/api/casos/**").hasAuthority(Permiso.CASOS_LEER.name())
 						.requestMatchers("/api/privacidad/**").hasAuthority(Permiso.CASOS_PUBLICAR.name())
 						.requestMatchers("/api/admin/auditoria-roles").hasAuthority(Permiso.AUDITORIA_CONSULTAR.name())
