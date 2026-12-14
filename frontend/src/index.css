@@ -347,3 +347,26 @@ a {
   width: auto;
   padding: 10px 20px;
 }
+
+/* P11 · Casos parecidos con IA */
+.resultado-similares {
+  margin-top: 24px;
+}
+
+.nota-similares {
+  font-size: 0.875rem;
+  color: var(--color-secundario);
+}
+
+.aviso-similares {
+  padding: 12px 16px;
+  background: #fff7e6;
+  border-left: 4px solid #b26a00;
+  border-radius: 4px;
+}
+
+.motivo-similar {
+  display: block;
+  margin-top: 8px;
+  font-style: italic;
+}

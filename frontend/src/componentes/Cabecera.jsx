@@ -11,6 +11,7 @@ export default function Cabecera() {
         {cuenta ? (
           <>
             <Link to="/casos">Casos</Link>
+            {cuenta.permisos.includes('CASOS_PUBLICAR') && <Link to="/casos-parecidos">Casos parecidos</Link>}
             {cuenta.permisos.includes('CASOS_PUBLICAR') && <Link to="/comprobar-texto">Comprobar texto</Link>}
             <span className="usuario-actual">{cuenta.nombreUsuario}</span>
             <button type="button" className="boton-enlace" onClick={salir}>Salir</button>
