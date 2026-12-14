@@ -1,0 +1,9 @@
+# Claves y configuración local: nunca al repositorio (P11, clave de DeepSeek)
+.env
+.env.*
+!.env.example
+
+# Configuración del IDE
+.idea/
+*.iml
+.vscode/
