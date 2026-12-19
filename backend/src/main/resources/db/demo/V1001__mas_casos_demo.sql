@@ -1,0 +1,53 @@
+-- Más casos de demostración para enseñar la búsqueda de casos parecidos (P11).
+-- Solo se carga con el perfil dev, igual que V1000. No modifiques V1000: Flyway
+-- comprueba que las migraciones ya aplicadas no cambian.
+
+INSERT INTO casos (titulo, descripcion, autor_id, fecha_publicacion, categoria, estado) VALUES
+    ('Televisor con píxeles muertos a los 5 meses',
+     'Han aparecido varios puntos de color fijos en la pantalla. La tienda dice que son normales y que no los cambia.',
+     (SELECT id FROM usuarios WHERE email = 'marta@garantia.local'), NOW() - INTERVAL '20 days', 'Electrónica', 'RESUELTO'),
+    ('Batería del móvil hinchada al año',
+     'La tapa trasera se ha levantado porque la batería se ha hinchado. El servicio técnico dice que es desgaste y quiere cobrarme.',
+     (SELECT id FROM usuarios WHERE email = 'marta@garantia.local'), NOW() - INTERVAL '18 days', 'Electrónica', 'RESUELTO'),
+    ('Mando de consola que se mueve solo',
+     'El joystick izquierdo mueve al personaje sin tocarlo. Lo compré hace 9 meses y el fabricante me pide pagar el envío.',
+     (SELECT id FROM usuarios WHERE email = 'marta@garantia.local'), NOW() - INTERVAL '16 days', 'Electrónica', 'ABIERTO'),
+    ('Altavoz bluetooth que se apaga solo',
+     'El altavoz se desconecta y se apaga a los pocos minutos aunque esté cargado. No guardé el ticket de compra.',
+     (SELECT id FROM usuarios WHERE email = 'marta@garantia.local'), NOW() - INTERVAL '15 days', 'Electrónica', 'RESUELTO'),
+    ('Frigorífico que no enfría la parte de abajo',
+     'El congelador funciona, pero la nevera está a temperatura ambiente. El técnico tarda tres semanas en venir.',
+     (SELECT id FROM usuarios WHERE email = 'marta@garantia.local'), NOW() - INTERVAL '13 days', 'Electrodomésticos', 'ABIERTO'),
+    ('Aspiradora sin cable que no carga',
+     'La aspiradora dejó de cargar a los 10 meses. La tienda dice que la batería no entra en la garantía.',
+     (SELECT id FROM usuarios WHERE email = 'marta@garantia.local'), NOW() - INTERVAL '11 days', 'Electrodomésticos', 'RESUELTO'),
+    ('Patinete eléctrico con el freno roto',
+     'El freno trasero ha dejado de funcionar. La tienda alega mal uso porque tiene arañazos, pero son de uso normal.',
+     (SELECT id FROM usuarios WHERE email = 'marta@garantia.local'), NOW() - INTERVAL '9 days', 'Movilidad', 'ABIERTO'),
+    ('Chaqueta impermeable que cala',
+     'La chaqueta deja pasar el agua desde la primera lluvia. La compré online y no me contestan los correos.',
+     (SELECT id FROM usuarios WHERE email = 'marta@garantia.local'), NOW() - INTERVAL '8 days', 'Ropa y calzado', 'CERRADO'),
+    ('Reloj inteligente que no se sincroniza',
+     'El reloj ya no se conecta con el móvil después de una actualización. El fabricante dice que no es un defecto.',
+     (SELECT id FROM usuarios WHERE email = 'marta@garantia.local'), NOW() - INTERVAL '7 days', 'Electrónica', 'ABIERTO'),
+    ('Horno que se apaga a mitad de cocción',
+     'El horno se apaga solo a los 15 minutos. Me lo instaló la tienda y ahora dicen que la instalación no es cosa suya.',
+     (SELECT id FROM usuarios WHERE email = 'marta@garantia.local'), NOW() - INTERVAL '6 days', 'Electrodomésticos', 'ABIERTO');
+
+INSERT INTO respuestas (caso_id, autor_id, contenido, fecha) VALUES
+    ((SELECT id FROM casos WHERE titulo = 'Televisor con píxeles muertos a los 5 meses'),
+     (SELECT id FROM usuarios WHERE email = 'pablo@garantia.local'),
+     'Pide por escrito que te digan qué norma permite esos píxeles. A mí me la cambiaron al reclamar en la hoja de reclamaciones.',
+     NOW() - INTERVAL '19 days'),
+    ((SELECT id FROM casos WHERE titulo = 'Batería del móvil hinchada al año'),
+     (SELECT id FROM usuarios WHERE email = 'pablo@garantia.local'),
+     'Una batería hinchada al año no es desgaste normal. Insiste en que es un defecto y pide la reparación gratuita.',
+     NOW() - INTERVAL '17 days'),
+    ((SELECT id FROM casos WHERE titulo = 'Altavoz bluetooth que se apaga solo'),
+     (SELECT id FROM usuarios WHERE email = 'pablo@garantia.local'),
+     'Sin ticket vale el extracto del banco o el correo de confirmación del pedido. Con eso me aceptaron la garantía.',
+     NOW() - INTERVAL '14 days'),
+    ((SELECT id FROM casos WHERE titulo = 'Aspiradora sin cable que no carga'),
+     (SELECT id FROM usuarios WHERE email = 'pablo@garantia.local'),
+     'La batería forma parte del producto y está cubierta. Al citar la ley de consumo me la cambiaron.',
+     NOW() - INTERVAL '10 days');
