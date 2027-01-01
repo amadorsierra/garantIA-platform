@@ -1,0 +1,102 @@
+@startuml secure-tropos
+' Modelo Secure Tropos — GarantIA: inicio de sesión con bloqueo de cuentas
+' Notación: actores = <<actor>>, objetivos = <<goal>>, objetivos blandos = <<softgoal>>,
+' restricciones de seguridad = <<security constraint>>, actor malicioso = <<malicious actor>>,
+' objetivos maliciosos = <<threat>>. Las flechas "depende" van del actor que depende (depender)
+' al actor del que depende (dependee), con el elemento de la dependencia (dependum) en la etiqueta.
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam rectangle {
+  BackgroundColor<<goal>> #E8F1FB
+  BackgroundColor<<softgoal>> #F3EAFB
+  BackgroundColor<<security constraint>> #E3F4E8
+  BackgroundColor<<threat>> #FBE4E4
+}
+
+actor "Usuario registrado\n(Afectado / Ayudante / Moderador)" as Usuario <<actor>>
+actor "Administrador" as Admin <<actor>>
+actor "Organización GarantIA" as Org <<actor>>
+actor "Atacante" as Atacante <<malicious actor>>
+
+package "SUD: Módulo de autenticación de GarantIA\n(API REST, HTTP Basic, sin sesión)" as SUD {
+  rectangle "G1 Autenticar a los usuarios\ncon correo y contraseña" as G1 <<goal>>
+  rectangle "G2 Contabilizar los intentos\nfallidos de cada cuenta" as G2 <<goal>>
+  rectangle "G3 Bloquear temporalmente la cuenta\nal superar el umbral de intentos" as G3 <<goal>>
+  rectangle "G4 Permitir el desbloqueo\nautorizado de cuentas" as G4 <<goal>>
+  rectangle "G5 Registrar los eventos\nde autenticación y bloqueo" as G5 <<goal>>
+
+  rectangle "SC1 Solo se accede con credenciales\nválidas y cuenta no bloqueada" as SC1 <<security constraint>>
+  rectangle "SC2 Limitar los intentos de\nautenticación por cuenta" as SC2 <<security constraint>>
+  rectangle "SC3 Las respuestas no revelan si una\ncuenta existe o está bloqueada" as SC3 <<security constraint>>
+  rectangle "SC4 El bloqueo expira solo y no impide\nindefinidamente el uso de la cuenta" as SC4 <<security constraint>>
+  rectangle "SC5 Solo un Administrador puede\ndesbloquear una cuenta" as SC5 <<security constraint>>
+  rectangle "SC6 Los eventos de seguridad quedan registrados\nsin guardar contraseñas" as SC6 <<security constraint>>
+}
+
+' --- Objetivos de las partes interesadas ---
+rectangle "U1 Acceder a su cuenta\nde forma sencilla y segura" as U1 <<goal>>
+rectangle "U2 Que nadie acceda\na su cuenta" as U2 <<softgoal>>
+rectangle "A1 Proteger las cuentas\nde los usuarios" as A1 <<goal>>
+rectangle "A2 Mantener la disponibilidad\ndel servicio" as A2 <<softgoal>>
+rectangle "A3 Investigar accesos sospechosos" as A3 <<goal>>
+rectangle "O1 Garantizar la confidencialidad de los\ncasos y datos personales (RGPD)" as O1 <<softgoal>>
+
+Usuario -- U1
+Usuario -- U2
+Admin -- A1
+Admin -- A2
+Admin -- A3
+Org -- O1
+
+' --- Objetivos maliciosos (amenazas: no son requisitos) ---
+rectangle "M1 Acceder a cuentas ajenas\nadivinando contraseñas (fuerza bruta)" as M1 <<threat>>
+rectangle "M2 Descubrir qué correos\nestán registrados (enumeración)" as M2 <<threat>>
+rectangle "M3 Bloquear cuentas ajenas\nprovocando fallos a propósito (DoS)" as M3 <<threat>>
+rectangle "M4 Pasar desapercibido" as M4 <<threat>>
+Atacante -- M1
+Atacante -- M2
+Atacante -- M3
+Atacante -- M4
+
+' --- Dependencias (depender -> dependum -> dependee) ---
+Usuario --> SUD : depende de\n«autenticación de su cuenta» (G1)
+Usuario --> SUD : depende de\n«protección frente a accesos no autorizados» (G2, G3)
+Admin --> SUD : depende de\n«registro de eventos de seguridad» (G5)
+Admin --> SUD : depende de\n«operación de desbloqueo» (G4)
+SUD --> Admin : depende de\n«desbloqueo autorizado» (SC5)
+Org --> SUD : depende de\n«confidencialidad de las cuentas» (SC1)
+Usuario --> Admin : depende de\n«desbloqueo de su cuenta si lo necesita»
+
+' --- Qué objetivo legítimo satisface cada objetivo del sistema ---
+G1 ..> U1 : satisface
+G3 ..> U2 : contribuye (+)
+G3 ..> A1 : contribuye (+)
+G4 ..> A2 : contribuye (+)
+G5 ..> A3 : satisface
+SC1 ..> O1 : contribuye (+)
+
+' --- Restricciones que limitan los objetivos del sistema ---
+SC1 ..> G1 : restringe
+SC2 ..> G2 : restringe
+SC2 ..> G3 : restringe
+SC3 ..> G1 : restringe
+SC3 ..> G3 : restringe
+SC4 ..> G3 : restringe
+SC5 ..> G4 : restringe
+SC6 ..> G5 : restringe
+
+' --- Amenazas que mitiga cada restricción ---
+SC2 ..> M1 : mitiga
+SC1 ..> M1 : mitiga
+SC3 ..> M2 : mitiga
+SC4 ..> M3 : mitiga
+SC5 ..> M3 : mitiga
+SC6 ..> M4 : mitiga
+
+' --- Conflicto que hay que equilibrar ---
+M3 ..> A2 : amenaza (-)
+G3 ..> A2 : puede perjudicar (-)\nsi el bloqueo es permanente
+
+@enduml

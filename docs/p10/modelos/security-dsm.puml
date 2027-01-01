@@ -1,0 +1,171 @@
+@startuml security-dsm
+' Domain Security Model (DSM) — Autenticación con contraseña en una API REST
+' Patrón seleccionado: Account Lockout (bloqueo de cuentas)
+' Elementos: <<SecurityPattern>> patrón, <<Parameter>> parámetros de configuración,
+' <<SecurityProperty>> propiedades que debe cumplir la implementación,
+' <<SecurityTest>> pruebas que verifican cada propiedad, <<Threat>> amenazas que mitiga.
+
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty methods
+hide circle
+left to right direction
+skinparam class {
+  BackgroundColor<<SecurityPattern>> #E8F1FB
+  BackgroundColor<<Parameter>> #FFF4D6
+  BackgroundColor<<SecurityProperty>> #E3F4E8
+  BackgroundColor<<SecurityTest>> #F3EAFB
+  BackgroundColor<<Threat>> #FBE4E4
+}
+
+package "Dominio: autenticación con correo y contraseña (API REST sin sesión)" {
+
+  class "Account Lockout" as AL <<SecurityPattern>> {
+    objetivo = "Limitar los intentos fallidos de autenticación para dificultar los ataques de fuerza bruta"
+    ámbito = "Toda petición autenticada con correo y contraseña (HTTP Basic: cada petición es un intento)"
+    fuera de ámbito = "MFA, CAPTCHA, limitación por dirección IP"
+  }
+
+  class "Umbral de intentos" as PU <<Parameter>> {
+    nombre = umbral-intentos
+    valor = 5 intentos fallidos consecutivos
+    configurable = sí (no fijo en el código)
+  }
+  class "Duración del bloqueo" as PD <<Parameter>> {
+    nombre = duracion-bloqueo
+    valor = 15 minutos
+    configurable = sí (no fijo en el código)
+  }
+  AL *-- PU
+  AL *-- PD
+
+  class "M1 Fuerza bruta sobre una cuenta" as M1 <<Threat>>
+  class "M2 Enumeración de usuarios" as M2 <<Threat>>
+  class "M3 Bloqueo malicioso de cuentas ajenas (DoS)" as M3 <<Threat>>
+  class "M4 Ataques sin rastro" as M4 <<Threat>>
+  AL ..> M1 : mitiga
+  AL ..> M2 : mitiga
+  AL ..> M3 : mitiga
+  AL ..> M4 : mitiga
+
+  class "P1 Recuento de fallos" as P1 <<SecurityProperty>> {
+    El sistema contabiliza por cuenta los intentos
+    fallidos consecutivos de autenticación.
+  }
+  class "P2 Bloqueo al alcanzar el umbral" as P2 <<SecurityProperty>> {
+    Al alcanzar umbral-intentos fallos consecutivos,
+    la cuenta queda bloqueada durante duracion-bloqueo.
+  }
+  class "P3 Sin acceso durante el bloqueo" as P3 <<SecurityProperty>> {
+    Mientras la cuenta está bloqueada se rechaza todo acceso,
+    también con la contraseña correcta.
+  }
+  class "P4 Respuesta indistinguible" as P4 <<SecurityProperty>> {
+    Contraseña incorrecta, correo inexistente y cuenta bloqueada
+    devuelven el mismo código HTTP y el mismo cuerpo:
+    no se revela si la cuenta existe ni si está bloqueada.
+  }
+  class "P5 Bloqueo temporal" as P5 <<SecurityProperty>> {
+    El bloqueo expira solo al pasar duracion-bloqueo;
+    después la cuenta vuelve a admitir accesos.
+  }
+  class "P6 Desbloqueo autorizado" as P6 <<SecurityProperty>> {
+    Solo un usuario con rol Administrador puede desbloquear
+    una cuenta antes de que expire. El desbloqueo pone
+    el contador de fallos a cero.
+  }
+  class "P7 Reinicio tras acceso correcto" as P7 <<SecurityProperty>> {
+    Un acceso correcto con la cuenta no bloqueada
+    pone el contador de fallos a cero.
+  }
+  class "P8 Registro de eventos" as P8 <<SecurityProperty>> {
+    Se registran el intento fallido, el bloqueo, el acceso
+    rechazado por bloqueo y el desbloqueo, con fecha,
+    cuenta y tipo de evento. Nunca se registra la contraseña.
+  }
+
+  AL *-- P1
+  AL *-- P2
+  AL *-- P3
+  AL *-- P4
+  AL *-- P5
+  AL *-- P6
+  AL *-- P7
+  AL *-- P8
+  P2 ..> PU : usa
+  P2 ..> PD : usa
+  P5 ..> PD : usa
+
+  class "T1" as T1 <<SecurityTest>> {
+    Acción: umbral-intentos − 1 fallos y después contraseña correcta
+    Esperado: la cuenta sigue habilitada y el acceso se acepta
+  }
+  class "T2" as T2 <<SecurityTest>> {
+    Acción: umbral-intentos fallos consecutivos
+    Esperado: la cuenta queda bloqueada
+  }
+  class "T3" as T3 <<SecurityTest>> {
+    Acción: con la cuenta bloqueada, contraseña incorrecta
+    Esperado: acceso rechazado
+  }
+  class "T4" as T4 <<SecurityTest>> {
+    Acción: con la cuenta bloqueada, contraseña correcta
+    Esperado: el acceso sigue rechazado
+  }
+  class "T5" as T5 <<SecurityTest>> {
+    Acción: un Administrador desbloquea la cuenta bloqueada
+    Esperado: la cuenta vuelve a admitir la contraseña correcta
+  }
+  class "T6" as T6 <<SecurityTest>> {
+    Acción: un usuario sin rol Administrador intenta desbloquear
+    Esperado: 403 y la cuenta sigue bloqueada
+  }
+  class "T7" as T7 <<SecurityTest>> {
+    Acción: comparar respuestas de contraseña incorrecta,
+    correo inexistente y cuenta bloqueada
+    Esperado: mismo código HTTP y mismo cuerpo en los tres casos
+  }
+  class "T8" as T8 <<SecurityTest>> {
+    Acción: bloquear la cuenta y avanzar el reloj más allá de duracion-bloqueo
+    Esperado: la contraseña correcta vuelve a aceptarse
+  }
+  class "T9" as T9 <<SecurityTest>> {
+    Acción: umbral − 1 fallos, acceso correcto, umbral − 1 fallos
+    Esperado: la cuenta no se bloquea
+  }
+  class "T10" as T10 <<SecurityTest>> {
+    Acción: provocar fallos, bloqueo, rechazo y desbloqueo; consultar el registro
+    Esperado: aparecen los cuatro tipos de evento y ninguno contiene la contraseña
+  }
+  class "T11" as T11 <<SecurityTest>> {
+    Acción: arrancar con otros valores de umbral-intentos y duracion-bloqueo
+    Esperado: el bloqueo usa los valores configurados
+  }
+
+  T1 ..> P1 : verifica
+  T2 ..> P2 : verifica
+  T3 ..> P3 : verifica
+  T4 ..> P3 : verifica
+  T5 ..> P6 : verifica
+  T6 ..> P6 : verifica
+  T7 ..> P4 : verifica
+  T8 ..> P5 : verifica
+  T9 ..> P7 : verifica
+  T10 ..> P8 : verifica
+  T11 ..> PU : verifica
+  T11 ..> PD : verifica
+
+  P2 ..> M1 : mitiga
+  P3 ..> M1 : mitiga
+  P4 ..> M2 : mitiga
+  P5 ..> M3 : mitiga
+  P6 ..> M3 : mitiga
+  P8 ..> M4 : mitiga
+}
+
+note bottom of AL
+  Las pruebas deben comprobar las propiedades de seguridad,
+  incluidos los casos en que se incumplen, no solo que el código se ejecuta.
+end note
+
+@enduml
