@@ -195,7 +195,7 @@ Dónde está cada práctica de Gestión de Proyectos Software en este repositori
 | P6 | Transformación en proyecto ágil (Scrum y XP) | [Memoria P3-P6](docs/practicas/Memoria_P3-P4-P5-P6.pdf), apartado «Práctica 6» |
 | P7 y P8 | Desarrollo del Sprint 1 (HU-01, HU-16, HU-26 y HU-08) | Código en [backend](backend) y [frontend](frontend); diseño en [docs/hu-01](docs/hu-01), [docs/hu-08](docs/hu-08), [docs/hu-16](docs/hu-16) y [docs/hu-26](docs/hu-26); prototipo del detector en [herramientas/prototipo-hu08](herramientas/prototipo-hu08); Scrum Meetings en [docs/reuniones](docs/reuniones) |
 | P9 | Apertura como proyecto open source | [docs/open-source](docs/open-source/open-source-overview.md) y los archivos [LICENSE](LICENSE), [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) y [SECURITY.md](SECURITY.md) |
-| P10 | Desarrollo asistido por IA con Secure Tropos y DSM | No está en el repositorio: el zip con sus archivos se ha entregado en el campus virtual |
+| P10 | Desarrollo asistido por IA con Secure Tropos y DSM | Informe, modelos y prompts en [docs/p10](docs/p10/informe-P10.md); código y pruebas de cada experimento en las ramas [`p10/exp-a-solo-texto`](https://github.com/amadorsierra/garantIA-platform/tree/p10/exp-a-solo-texto) y [`p10/exp-b-con-modelos`](https://github.com/amadorsierra/garantIA-platform/tree/p10/exp-b-con-modelos). El zip de la entrega también está en el campus virtual |
 | P11 | Integración de IA: búsqueda de casos parecidos | [docs/p11](docs/p11/integracion-ia-casos-similares.md) |
 
 ## Cómo contribuir
