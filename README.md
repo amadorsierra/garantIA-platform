@@ -189,6 +189,7 @@ Dónde está cada práctica de Gestión de Proyectos Software en este repositori
 
 | Práctica | Qué es | Dónde está |
 |---|---|---|
+| P1 y P2 | Concepto de Operaciones (ConOps): propósito, partes interesadas, diagrama Tropos y alcance del sistema | [Documento ConOps](<docs/practicas/Documento ConOps - Proyecto GarantIA.pdf>) |
 | P3 | Product Backlog: historias de usuario, tareas y priorización | [Memoria P3-P6](docs/practicas/Memoria_P3-P4-P5-P6.pdf), apartado «Práctica 3» |
 | P4 | Estimación, responsables y capacidad del Sprint 1 | [Memoria P3-P6](docs/practicas/Memoria_P3-P4-P5-P6.pdf), apartado «Práctica 4» |
 | P5 | Control de la planificación: métricas y KPIs | [Memoria P3-P6](docs/practicas/Memoria_P3-P4-P5-P6.pdf), apartado «Práctica 5», y resultados del Sprint 1 en [docs/metricas](docs/metricas/metricas-sprint1.md) |
