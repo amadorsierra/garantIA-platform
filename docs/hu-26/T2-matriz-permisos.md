@@ -26,13 +26,16 @@ Parte de los permisos identificados en la T1 y fija qué rol puede usar cada end
 | `POST /api/privacidad/analizar` | HU-08 | `CASOS_PUBLICAR` | 401 | 403 |
 | `PUT /api/admin/usuarios/{id}/rol` | HU-26 | `ROLES_GESTIONAR` | 401 | 403 |
 | `GET /api/admin/auditoria-roles` | HU-26 | `AUDITORIA_CONSULTAR` | 401 | 403 |
+| `GET /api/admin/bloqueos` | Bloqueo de cuentas | `ROLES_GESTIONAR` | 401 | 403 |
+| `POST /api/admin/usuarios/{id}/desbloqueo` | Bloqueo de cuentas | `ROLES_GESTIONAR` | 401 | 403 |
+| `GET /api/admin/eventos-seguridad` | Bloqueo de cuentas | `AUDITORIA_CONSULTAR` | 401 | 403 |
 | Cualquier otra ruta | — | Cualquier usuario con sesión | 401 | — |
 
 ## Respuestas de error
 
 Para que el usuario vea un mensaje y no una página en blanco (acordado en el Scrum Meeting del 10/11), los dos casos devuelven JSON:
 
-- **401 · sin sesión o credenciales incorrectas**
+- **401 · sin sesión, credenciales incorrectas, correo inexistente o cuenta bloqueada** (mismo cuerpo en todos los casos, para no revelar si la cuenta existe ni si está bloqueada)
   `{"mensaje": "Debes iniciar sesión para acceder"}`
 - **403 · sesión iniciada sin permiso**
   `{"mensaje": "Acceso denegado: no tienes permiso para esta acción"}`

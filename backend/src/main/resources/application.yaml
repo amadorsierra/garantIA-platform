@@ -18,3 +18,9 @@ garantia:
   admin:
     email: ${GARANTIA_ADMIN_EMAIL:}
     password: ${GARANTIA_ADMIN_PASSWORD:}
+  # Bloqueo de cuentas por intentos fallidos (ver PropiedadesBloqueo)
+  bloqueo:
+    # Intentos fallidos consecutivos que bloquean la cuenta
+    umbral-intentos: ${GARANTIA_BLOQUEO_UMBRAL_INTENTOS:5}
+    # Tiempo que dura el bloqueo (formato de Spring: 15m, 1h, 30s...)
+    duracion-bloqueo: ${GARANTIA_BLOQUEO_DURACION:15m}

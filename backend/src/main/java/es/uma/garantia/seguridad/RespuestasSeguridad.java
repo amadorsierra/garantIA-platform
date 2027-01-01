@@ -16,6 +16,10 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * El 401 no envía la cabecera WWW-Authenticate a propósito: así el navegador
  * no abre su ventana de usuario y contraseña.
+ *
+ * El 401 es siempre el mismo, sea cual sea la causa: sin credenciales, contraseña incorrecta,
+ * correo inexistente o cuenta bloqueada. No se usa el mensaje de la excepción a propósito,
+ * para no revelar si una cuenta existe ni si está bloqueada (bloqueo de cuentas, P4).
  */
 @Component
 public class RespuestasSeguridad {

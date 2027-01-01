@@ -49,7 +49,10 @@ class VerificacionAccesosTest extends PruebaIntegracion {
 		ANALIZAR_PRIVACIDAD(Permiso.CASOS_PUBLICAR),
 		LISTA_USUARIOS(Permiso.ROLES_GESTIONAR),
 		CAMBIAR_ROL(Permiso.ROLES_GESTIONAR),
-		AUDITORIA(Permiso.AUDITORIA_CONSULTAR);
+		AUDITORIA(Permiso.AUDITORIA_CONSULTAR),
+		CUENTAS_BLOQUEADAS(Permiso.ROLES_GESTIONAR),
+		DESBLOQUEAR(Permiso.ROLES_GESTIONAR),
+		EVENTOS_SEGURIDAD(Permiso.AUDITORIA_CONSULTAR);
 
 		final Permiso permiso;
 
@@ -86,6 +89,9 @@ class VerificacionAccesosTest extends PruebaIntegracion {
 					.contentType(MediaType.APPLICATION_JSON)
 					.content("{\"rol\": \"USUARIO_AYUDANTE\"}");
 			case AUDITORIA -> get("/api/admin/auditoria-roles");
+			case CUENTAS_BLOQUEADAS -> get("/api/admin/bloqueos");
+			case DESBLOQUEAR -> post("/api/admin/usuarios/{id}/desbloqueo", idObjetivo);
+			case EVENTOS_SEGURIDAD -> get("/api/admin/eventos-seguridad");
 		};
 	}
 
