@@ -183,6 +183,21 @@ En PowerShell: `.\mvnw.cmd test "-Dtest=EvaluacionDeteccionTest"`. La prueba fal
 
 **In English.** GarantIA includes a rule-based detector of personal data (PII) in Spanish text, written in plain Java with no AI or external services. It finds Spanish ID numbers (DNI and NIE), IBANs, payment cards, phone numbers, email addresses, postal addresses and full names. Check digits are validated for DNI, NIE, IBAN and cards, so order or serial numbers are rarely mistaken for personal data. On our labelled set of 66 made-up texts it reaches 100% precision and 89% recall; expect somewhat lower figures on real text. The code is licensed under Apache 2.0 and the evaluation set under CC BY 4.0.
 
+## Prácticas de la asignatura
+
+Dónde está cada práctica de Gestión de Proyectos Software en este repositorio:
+
+| Práctica | Qué es | Dónde está |
+|---|---|---|
+| P3 | Product Backlog: historias de usuario, tareas y priorización | [Memoria P3-P6](docs/practicas/Memoria_P3-P4-P5-P6.pdf), apartado «Práctica 3» |
+| P4 | Estimación, responsables y capacidad del Sprint 1 | [Memoria P3-P6](docs/practicas/Memoria_P3-P4-P5-P6.pdf), apartado «Práctica 4» |
+| P5 | Control de la planificación: métricas y KPIs | [Memoria P3-P6](docs/practicas/Memoria_P3-P4-P5-P6.pdf), apartado «Práctica 5», y resultados del Sprint 1 en [docs/metricas](docs/metricas/metricas-sprint1.md) |
+| P6 | Transformación en proyecto ágil (Scrum y XP) | [Memoria P3-P6](docs/practicas/Memoria_P3-P4-P5-P6.pdf), apartado «Práctica 6» |
+| P7 y P8 | Desarrollo del Sprint 1 (HU-01, HU-16, HU-26 y HU-08) | Código en [backend](backend) y [frontend](frontend); diseño en [docs/hu-01](docs/hu-01), [docs/hu-08](docs/hu-08), [docs/hu-16](docs/hu-16) y [docs/hu-26](docs/hu-26); prototipo del detector en [herramientas/prototipo-hu08](herramientas/prototipo-hu08); Scrum Meetings en [docs/reuniones](docs/reuniones) |
+| P9 | Apertura como proyecto open source | [docs/open-source](docs/open-source/open-source-overview.md) y los archivos [LICENSE](LICENSE), [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) y [SECURITY.md](SECURITY.md) |
+| P10 | Desarrollo asistido por IA con Secure Tropos y DSM | No está en el repositorio: el zip con sus archivos se ha entregado en el campus virtual |
+| P11 | Integración de IA: búsqueda de casos parecidos | [docs/p11](docs/p11/integracion-ia-casos-similares.md) |
+
 ## Cómo contribuir
 
 - Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir un pull request.
