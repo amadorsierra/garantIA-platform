@@ -1,0 +1,75 @@
+name: Avisar de un error
+description: Algo no funciona como debería.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!WARNING]
+        > **No incluyas datos personales reales**, facturas, tickets ni claves, tampoco en las capturas. Esta issue es pública: inventa los datos.
+
+        Si es un fallo de seguridad, no sigas aquí: [avisa en privado](https://github.com/amadorsierra/garantIA-platform/security/advisories/new).
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Entro con la cuenta de demostración de Marta
+        2. Abro «Casos» y filtro por…
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado
+      description: Qué debería pasar.
+    validations:
+      required: true
+  - type: textarea
+    id: obtenido
+    attributes:
+      label: Resultado obtenido
+      description: Qué pasa en realidad. Copia el mensaje de error si lo hay.
+    validations:
+      required: true
+  - type: dropdown
+    id: rol
+    attributes:
+      label: Rol
+      description: Con qué tipo de cuenta estabas.
+      options:
+        - Sin iniciar sesión
+        - Usuario Afectado
+        - Usuario Ayudante
+        - Moderador
+        - Administrador
+    validations:
+      required: true
+  - type: dropdown
+    id: componente
+    attributes:
+      label: Componente
+      description: Si no lo sabes, elige el que más se acerque.
+      options:
+        - Backend
+        - Frontend
+        - Detector
+        - Casos parecidos
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: El que devuelve `git rev-parse --short HEAD`.
+      placeholder: 4ff3b05
+    validations:
+      required: true
+  - type: textarea
+    id: entorno
+    attributes:
+      label: Más información
+      description: Sistema operativo, navegador, capturas o cualquier otro detalle útil.
+    validations:
+      required: false

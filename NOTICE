@@ -1,0 +1,29 @@
+GarantIA
+Copyright 2026 Equipo GarantIA
+(Universidad de Málaga, Gestión de Proyectos Software, grupo Software A)
+
+Este repositorio tiene dos licencias, según la parte, y dos carpetas excluidas:
+
+1. Código: Apache License 2.0
+   Carpetas backend/, frontend/ y herramientas/, salvo el archivo que se
+   indica en el punto 2.
+   El texto completo está en el archivo LICENSE.
+
+2. Documentación y datos de evaluación: Creative Commons Atribución 4.0
+   Internacional (CC BY 4.0)
+   - Carpeta docs/, salvo lo que se indica en el punto 3
+   - backend/src/test/resources/privacidad/casos-evaluacion.csv
+   Texto completo: https://creativecommons.org/licenses/by/4.0/legalcode.es
+   Para citarlos: «Equipo GarantIA (UMA), 2026, CC BY 4.0», con un enlace a
+   https://github.com/amadorsierra/garantIA-platform
+
+3. Sin licencia de reutilización: todos los derechos reservados
+   - docs/reuniones/ (grabaciones y transcripciones de las reuniones)
+   - docs/metricas/ (gestión interna del equipo)
+   Están en el repositorio solo para la evaluación de la asignatura. No se da
+   permiso para copiarlas, modificarlas ni redistribuirlas.
+
+Los datos de demostración, de pruebas y de evaluación son ficticios. Los
+nombres, documentos de identidad, teléfonos, correos, direcciones, cuentas y
+tarjetas que aparecen en ellos son inventados o valores de ejemplo, y cualquier
+coincidencia con personas reales es casual.

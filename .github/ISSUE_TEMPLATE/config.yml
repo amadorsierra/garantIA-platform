@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Preguntas y dudas
+    url: https://github.com/amadorsierra/garantIA-platform/discussions
+    about: Para preguntar cómo funciona algo o comentar una idea que aún no está clara.
+  - name: Fallo de seguridad (aviso privado)
+    url: https://github.com/amadorsierra/garantIA-platform/security/advisories/new
+    about: No lo publiques en una issue. Avisa en privado desde aquí.

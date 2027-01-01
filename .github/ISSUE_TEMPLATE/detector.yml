@@ -1,0 +1,52 @@
+name: El detector no reconoce un texto
+description: El detector de datos personales no avisa de un dato o avisa por error. No hace falta saber programar.
+labels: ["detector", "good first issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!WARNING]
+        > **No incluyas datos personales reales**, ni tuyos ni de nadie. Esta issue es pública: cambia los datos por otros inventados con la misma forma.
+
+        Puedes probar textos en la pantalla «Comprobar texto».
+  - type: textarea
+    id: texto
+    attributes:
+      label: Texto inventado
+      description: La frase completa, con los datos inventados y sin punto y coma.
+      placeholder: Me atendió Íñigo Urrutia en la tienda de Bilbao
+    validations:
+      required: true
+  - type: dropdown
+    id: fallo
+    attributes:
+      label: Qué falla
+      options:
+        - "Falso negativo: hay un dato personal y no avisa"
+        - "Falso positivo: avisa de algo que no es un dato personal"
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de dato
+      description: En un falso negativo, el que debería detectar. En un falso positivo, el que ha detectado por error.
+      options:
+        - DNI
+        - NIE
+        - Número de teléfono
+        - Correo electrónico
+        - Cuenta bancaria (IBAN)
+        - Número de tarjeta
+        - Dirección postal
+        - Nombre y apellidos
+        - Otro tipo que aún no se detecta
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmacion
+    attributes:
+      label: Confirmación
+      options:
+        - label: El texto es inventado y no contiene datos de ninguna persona real.
+          required: true
