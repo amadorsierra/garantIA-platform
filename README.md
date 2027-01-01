@@ -196,6 +196,6 @@ En PowerShell: `.\mvnw.cmd test "-Dtest=EvaluacionDeteccionTest"`. La prueba fal
 ## Licencia
 
 - **Código** (`backend/`, `frontend/` y `herramientas/`): [Apache License 2.0](LICENSE).
-- **Documentación** (`docs/`) y [conjunto de evaluación del detector](backend/src/test/resources/privacidad/casos-evaluacion.csv): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es).
+- **Documentación** (`docs/`, salvo `docs/reuniones/` y `docs/metricas/`) y [conjunto de evaluación del detector](backend/src/test/resources/privacidad/casos-evaluacion.csv): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es).
 
 El detalle está en [NOTICE](NOTICE).
