@@ -1,0 +1,28 @@
+# Quién revisa cada parte de GarantIA.
+# Si varias reglas coinciden con un archivo, GitHub aplica solo la última: el orden importa.
+#
+# Este archivo asigna revisores, pero no exige dos aprobaciones. En las zonas sensibles,
+# quien fusiona comprueba que estén las dos (ver CONTRIBUTING.md).
+
+# Por defecto: el comité
+* @amadorsierra @TomasSolerG @joseruuiz4
+
+# Frontend
+/frontend/ @TomasSolerG
+
+# Pruebas de aceptación
+/backend/src/test/java/es/uma/garantia/aceptacion/ @joseruuiz4
+
+# Zonas sensibles: el comité, con dos aprobaciones
+/backend/src/main/java/es/uma/garantia/seguridad/ @amadorsierra @TomasSolerG @joseruuiz4
+/backend/src/main/java/es/uma/garantia/usuario/ @amadorsierra @TomasSolerG @joseruuiz4
+/backend/src/main/java/es/uma/garantia/admin/ @amadorsierra @TomasSolerG @joseruuiz4
+/backend/src/main/java/es/uma/garantia/privacidad/ @amadorsierra @TomasSolerG @joseruuiz4
+/backend/src/main/java/es/uma/garantia/ia/ @amadorsierra @TomasSolerG @joseruuiz4
+/backend/src/main/java/es/uma/garantia/similares/ @amadorsierra @TomasSolerG @joseruuiz4
+/backend/pom.xml @amadorsierra @TomasSolerG @joseruuiz4
+/frontend/package.json @amadorsierra @TomasSolerG @joseruuiz4
+/frontend/package-lock.json @amadorsierra @TomasSolerG @joseruuiz4
+
+# CI, plantillas y este mismo archivo: los administradores
+/.github/ @amadorsierra @TomasSolerG

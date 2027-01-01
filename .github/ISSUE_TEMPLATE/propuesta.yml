@@ -1,0 +1,48 @@
+name: Propuesta
+description: Una funcionalidad nueva o una mejora.
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!WARNING]
+        > **No incluyas datos personales reales**, facturas ni tickets, ni acuses a comercios o marcas concretas. Esta issue es pública: inventa los ejemplos.
+
+        Antes de seguir, mira si ya está en el [roadmap](https://github.com/amadorsierra/garantIA-platform#estado-del-proyecto-y-roadmap).
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema
+      description: Qué problema resuelve. Cuenta la necesidad antes que la solución.
+    validations:
+      required: true
+  - type: dropdown
+    id: rol
+    attributes:
+      label: Rol
+      description: Quién lo necesita.
+      options:
+        - Usuario Afectado
+        - Usuario Ayudante
+        - Moderador
+        - Administrador
+        - Persona que desarrolla o instala GarantIA
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de aceptación
+      description: Cómo sabremos que está terminado. Cada criterio se tiene que poder comprobar.
+      placeholder: |
+        CA1. Cuando…, el sistema…
+        CA2. Si…, se muestra…
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas
+      description: Otras soluciones que hayas pensado.
+    validations:
+      required: false
