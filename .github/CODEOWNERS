@@ -8,10 +8,10 @@
 * @amadorsierra @TomasSolerG @joseruuiz4
 
 # Frontend
-/frontend/ @TomasSolerG
+/frontend/ @TomasSolerG @adrianbp14
 
 # Pruebas de aceptación
-/backend/src/test/java/es/uma/garantia/aceptacion/ @joseruuiz4
+/backend/src/test/java/es/uma/garantia/aceptacion/ @joseruuiz4 @adrianbp14
 
 # Zonas sensibles: el comité, con dos aprobaciones
 /backend/src/main/java/es/uma/garantia/seguridad/ @amadorsierra @TomasSolerG @joseruuiz4
