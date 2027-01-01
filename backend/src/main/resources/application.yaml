@@ -18,3 +18,7 @@ garantia:
   admin:
     email: ${GARANTIA_ADMIN_EMAIL:}
     password: ${GARANTIA_ADMIN_PASSWORD:}
+  # Bloqueo de cuentas por intentos fallidos de inicio de sesión (ver BloqueoCuentasService)
+  bloqueo:
+    intentos-maximos: ${GARANTIA_BLOQUEO_INTENTOS:5}
+    minutos-bloqueo: ${GARANTIA_BLOQUEO_MINUTOS:15}

@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -51,6 +53,32 @@ class UsuarioDetailsServiceTest {
 		UserDetails detalles = servicio.loadUserByUsername("  LUCIA@Correo.es ");
 
 		assertThat(detalles.getUsername()).isEqualTo("lucia@correo.es");
+	}
+
+	@Test
+	void unaCuentaSinBloqueoNoSeMarcaComoBloqueada() {
+		Usuario usuario = new Usuario("lucia", "lucia@correo.es", "hash");
+		when(usuarios.findByEmail("lucia@correo.es")).thenReturn(Optional.of(usuario));
+
+		assertThat(servicio.loadUserByUsername("lucia@correo.es").isAccountNonLocked()).isTrue();
+	}
+
+	@Test
+	void unaCuentaBloqueadaSeMarcaComoBloqueada() {
+		Usuario usuario = new Usuario("lucia", "lucia@correo.es", "hash");
+		usuario.registrarIntentoFallido(1, Duration.ofMinutes(15), LocalDateTime.now());
+		when(usuarios.findByEmail("lucia@correo.es")).thenReturn(Optional.of(usuario));
+
+		assertThat(servicio.loadUserByUsername("lucia@correo.es").isAccountNonLocked()).isFalse();
+	}
+
+	@Test
+	void unBloqueoTerminadoYaNoMarcaLaCuenta() {
+		Usuario usuario = new Usuario("lucia", "lucia@correo.es", "hash");
+		usuario.registrarIntentoFallido(1, Duration.ofMinutes(15), LocalDateTime.now().minusMinutes(16));
+		when(usuarios.findByEmail("lucia@correo.es")).thenReturn(Optional.of(usuario));
+
+		assertThat(servicio.loadUserByUsername("lucia@correo.es").isAccountNonLocked()).isTrue();
 	}
 
 	@Test

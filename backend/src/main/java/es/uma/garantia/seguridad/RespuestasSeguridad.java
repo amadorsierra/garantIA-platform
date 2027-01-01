@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.security.authentication.LockedException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.stereotype.Component;
@@ -16,16 +17,23 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * El 401 no envía la cabecera WWW-Authenticate a propósito: así el navegador
  * no abre su ventana de usuario y contraseña.
+ *
+ * Si la cuenta está bloqueada por intentos fallidos, el 401 lo dice, para que la persona
+ * sepa que tiene que esperar o pedir a un administrador que la desbloquee.
  */
 @Component
 public class RespuestasSeguridad {
 
 	public static final String MENSAJE_SIN_SESION = "Debes iniciar sesión para acceder";
 	public static final String MENSAJE_ACCESO_DENEGADO = "Acceso denegado: no tienes permiso para esta acción";
+	public static final String MENSAJE_CUENTA_BLOQUEADA = "Tu cuenta está bloqueada temporalmente por demasiados "
+			+ "intentos fallidos de inicio de sesión. Vuelve a intentarlo más tarde o contacta con un administrador";
 
 	public AuthenticationEntryPoint sinSesion() {
-		return (request, response, excepcion) ->
-				escribir(response, HttpStatus.UNAUTHORIZED, MENSAJE_SIN_SESION);
+		return (request, response, excepcion) -> {
+			String mensaje = excepcion instanceof LockedException ? MENSAJE_CUENTA_BLOQUEADA : MENSAJE_SIN_SESION;
+			escribir(response, HttpStatus.UNAUTHORIZED, mensaje);
+		};
 	}
 
 	public AccessDeniedHandler accesoDenegado() {

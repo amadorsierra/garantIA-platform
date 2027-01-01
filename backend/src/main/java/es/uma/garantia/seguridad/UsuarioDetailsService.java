@@ -1,5 +1,6 @@
 package es.uma.garantia.seguridad;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,6 +20,9 @@ import es.uma.garantia.usuario.UsuarioRepository;
  *
  * Se consulta la base de datos en cada petición, así que un cambio de rol
  * se aplica en la siguiente petición sin volver a iniciar sesión (HU-26 CA4).
+ *
+ * Si la cuenta está bloqueada por intentos fallidos se marca como bloqueada, y Spring Security
+ * la rechaza con LockedException antes de comprobar la contraseña (RF3).
  */
 @Service
 public class UsuarioDetailsService implements UserDetailsService {
@@ -37,6 +41,7 @@ public class UsuarioDetailsService implements UserDetailsService {
 		return User.withUsername(usuario.getEmail())
 				.password(usuario.getPasswordHash())
 				.authorities(autoridadesDe(usuario.getRol()))
+				.accountLocked(usuario.estaBloqueada(LocalDateTime.now()))
 				.build();
 	}
 

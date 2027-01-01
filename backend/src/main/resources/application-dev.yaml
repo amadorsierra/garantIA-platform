@@ -6,3 +6,6 @@ spring:
   flyway:
     # Además del esquema, carga los datos de demostración (cuentas con contraseña Demo1234)
     locations: classpath:db/migration,classpath:db/demo
+    # Los datos de demostración son la V1000: sin esto, una base de datos local que ya los tenga
+    # rechazaría las migraciones nuevas del esquema (V4, V5...) por tener un número menor
+    out-of-order: true
